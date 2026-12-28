@@ -29,8 +29,11 @@ def text(i):
     return f'{n["line"]}: {short(t, 28)}' if n['kind'] == 'statement' else short(t.replace('()', '( )'), 32)
 
 
+TL = 26
+
+
 def label(items):   # items: (var, type, count)
-    c = {x[2] for x in items}; rows = [v + (f': {short(t, 26)}' if t else '') for v, t, _ in items]
+    c = {x[2] for x in items}; rows = [v + (f': {short(t, TL)}' if t and TL else '') for v, t, _ in items]
     if len(rows) > 5: rows = rows[:4] + [f'and {len(items) - 4} more']
     if len(c) == 1: return '\n'.join(rows) + f' \u00d7{c.pop()}'
     return '\n'.join(f'{r} \u00d7{x[2]}' for r, x in zip(rows, items)) if len(items) <= 5 else '\n'.join(rows)
@@ -48,7 +51,17 @@ def dot(nodes, edges, frame, rank):
 sizes, auto, bad = {}, {}, False
 
 
-def draw(name, edges, frame=None):
+def draw(name, sel, frame=None):
+    """Shorten the types, then leave them out, before giving up on a readable size."""
+    global TL, bad
+    was = bad
+    for TL in (26, 14, 0):
+        bad = was; draw1(name, group(sel), frame)
+        if name not in sizes or sizes[name]['scale'] >= .8: break
+    if name in sizes and TL < 26: sizes[name]['note'] = 'types shortened' if TL else 'types left out: say so in the caption'
+
+
+def draw1(name, edges, frame=None):
     global bad
     nodes = sorted({x for e in edges for x in e}, key=lambda i: (N[i]['line'] or 0, i))
     if not nodes: return
@@ -107,7 +120,7 @@ for e in F['edges']:
     t, c = d.get(v, (set(), 0)); d[v] = (t | set(filter(None, e['type'].split('|'))), c + e['count'])
 for x in {x for a, b, _ in A for x in (a, b)} - set(N): N[x] = dict(id=x, kind='entry', func=x[3:], line=None, text='main program' if x == 'in:<module>' else x[3:] + '()')
 A = {k: [(v, '|'.join(sorted(t)), c) for v, (t, c) in d.items()] for k, d in A.items()}
-if not o.only and not o.lines: draw('view_a', group(A))
+if not o.only and not o.lines: draw('view_a', A)
 # one view per function
 lo, hi = map(int, o.lines.split('-')) if o.lines else (0, 10**9)
 for f in sorted({n['func'] for n in F['nodes'] if n['kind'] == 'statement'}):
@@ -119,7 +132,7 @@ for f in sorted({n['func'] for n in F['nodes'] if n['kind'] == 'statement'}):
         if f not in (a['func'], b['func']) or any(x['kind'] == 'statement' and not lo <= x['line'] <= hi for x in (a, b)): continue
         B.setdefault((e['from'], e['to'], 'flowloop' if e['loop'] else 'flowdata'), []).append((e['var'], e['type'] if e['kind'] == 'data' else '', e['count']))
     slug = 'view_' + (re.sub(r'\W+', '_', f).strip('_') or 'x') + (f'_{lo}_{hi}' if o.lines else '')
-    draw(slug, group(B), f)
+    draw(slug, B, f)
 def merged(name, new):
     p = os.path.join(o.out, name)
     old = json.load(open(p)) if os.path.exists(p) else {}

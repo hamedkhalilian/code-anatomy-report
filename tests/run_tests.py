@@ -56,6 +56,22 @@ class T(unittest.TestCase):
     def test_figures(self):
         self.trace('loans.py', 'loans.csv', '0.03'); run('flow_to_tikz.py', self.t / 'f.json', '--out', self.t / 'figs', cwd=self.w); self.assertIn(r'\begin{tikzpicture}', (self.t / 'figs/view_main.tex').read_text())
 
+    @unittest.skipUnless(shutil.which('Rscript'), 'R is missing')
+    def test_trace_r(self):
+        prog = 'half <- function(x, d = 2) {\n  x / d\n}\nm <- matrix(1:4, 2)\nfor (i in 1:3) {\n  if (i > 5) print("never")\n  y <- half(m[1, ]) + i\n}\nprint(y)\n'
+        self.program('p.R', prog); r = lambda *a: subprocess.run(['Rscript', *map(str, a)], cwd=self.w, capture_output=True, text=True)
+        p = r(S / 'trace_r.R', 'p.R', '--out', self.t / 'r.json'); self.assertEqual(p.returncode, 0, p.stderr); f = json.loads((self.t / 'r.json').read_text())
+        self.assertEqual(p.stdout, r('p.R').stdout); self.assertEqual((f['hits']['2'], f['hits']['7'], f['hits']['9']), (3, 3, 1))
+        self.assertIn(('7', '9', 'y'), {(e['from'], e['to'], e['var']) for e in f['edges']})
+        r(S / 'trace_r.R', 'p.R', '--units', self.w / 'u.csv')
+        run('deletion_test.py', 'p.R', '--cmd', 'Rscript p.R', '--units', 'u.csv', '--noop', 'NULL', '--out', self.t / 'd.json', cwd=self.w)
+        g = {u['start']: u['grade'] for u in json.loads((self.t / 'd.json').read_text())['units']}; self.assertEqual((g[4], g[9]), ('HALTS', 'CHANGES'))
+
+    def test_usage_from_flow(self):
+        f = self.trace(self.program('p.py', 'def half(x):\n    return x / 2\nt = 0\nfor i in range(3):\n    t += half(i)\nprint(half(t))\n'))
+        (self.w / 'e.csv').write_text('element_id,name,block_id,bricks,backbone_lines\nE1,loop,B1,K1,3-5\nE2,output,B1,K1,6\n')
+        run('usage_from_flow.py', self.t / 'f.json', '--elements', 'e.csv', '--bricks', 'half', '--tex', 'u.tex', cwd=self.w); self.assertEqual(json.loads((self.w / 'usage.json').read_text())['applications'], {'half': 4})
+
     def test_recording(self):
         (self.t / 'r.jsonl').write_text('{"k":"head","v":1,"lang":"r"}\n{"k":"m","id":1,"name":"price"}\n{"k":"m","id":2,"name":"df"}\n{"k":"c","i":2,"p":1,"m":2,"in":[{"v":2}],"out":{"v":1}}\n{"k":"c","i":1,"p":0,"m":1,"in":[{"v":100}],"out":{"v":193}}\n{"k":"end","calls":2}\n')
         run('recording_to_flow.py', self.t / 'r.jsonl', '--out', self.t / 'r.json', cwd=self.w); self.assertIn(('in:price', 'in:df'), {(e['from'], e['to']) for e in json.loads((self.t / 'r.json').read_text())['edges']})
@@ -64,6 +80,10 @@ class T(unittest.TestCase):
         p = run('vba_static.py', VBA / 'LoanBook.bas', '--out', self.t / 'v', cwd=self.w); v = json.loads((self.t / 'v/vba.json').read_text())
         self.assertEqual({d['name']: d['type'] for d in v['declarations'] if d['line'] == 6}, {'r': 'Variant (not declared)', 'lastRow': 'Integer'})
         self.assertIn(('ActiveSheet', 'write'), {(a['sheet'], a['how']) for a in v['sheet_access']}); self.assertIn('Option Explicit', p.stdout)
+
+    def test_vba_active_sheet(self):
+        self.program('M.bas', 'Sub A()\nDim n As Long\nn = Cells(Rows.Count, 1).End(xlUp).Row\nEnd Sub\n')
+        p = run('vba_static.py', 'M.bas', '--out', self.t / 'v', cwd=self.w); self.assertIn('active sheet', p.stdout + (self.t / 'v/vba.json').read_text())
 
     def test_vba_declarations(self):
         self.program('M.bas', 'Option Explicit\nPrivate Const RATE As Double = 0.5, N = 3\nSub A()\nDim a(1 To 3) As Long, b, c As New Collection, d As String * 5\nEnd Sub\n')

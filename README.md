@@ -37,6 +37,7 @@ The scripts also work without Claude. They need Python 3.10 or newer, and for so
 
 | Tool | For |
 |---|---|
+| R 4 | R programs |
 | Graphviz | figures |
 | pdfLaTeX with TikZ, tcolorbox and algorithmicx | the PDF |
 | pdfplumber, Poppler | checking the PDF |
@@ -46,10 +47,11 @@ The scripts also work without Claude. They need Python 3.10 or newer, and for so
 | Script | What it does |
 |---|---|
 | `trace_python.py` | runs a program and records how data flows, with types and counts |
+| `trace_r.R` | the same for R programs, base R only |
 | `deletion_test.py` | deletes each statement and runs again: HALTS, CHANGES or REMOVABLE |
 | `effects.py` | changes one input at a time and measures the effect |
 | `compare_programs.py` | compares two programs on many inputs |
-| `brick_usage.py` | counts how often each formula is used |
+| `brick_usage.py`, `usage_from_flow.py` | count how often each formula is used (Python; any traced language) |
 | `vba_static.py`, `vba_run.py` | read VBA macros; run simple ones in LibreOffice |
 | `recording_to_flow.py` | reads recorded function calls, for example from Java or R |
 | `flow_to_tikz.py`, `level_figures.py`, `csv_to_tex.py`, `make_values.py` | figures, tables and numbers for the report |
@@ -70,10 +72,11 @@ If your assistant can run code and accepts long prompts, you can also give it th
 
 - **Python:** three small programs. For the example, a separate AI agent rebuilt the program from the pseudocode alone; the output was identical on 300 random files.
 - **VBA:** one macro of 43 lines, read and run in LibreOffice 24.2.
-- **Java:** the deletion test on one small program. **R:** only the conversion of a short recording.
-- **Prompts:** the VBA prompt was tried with a small Claude model on one macro.
+- **R:** the full report for one program of 238 lines with invented data (R 4.3). The program itself is not in this repository.
+- **Java:** the deletion test on one small program.
+- **Prompts:** messages 1, 2, 3 and 5 of the VBA prompt were tried in the free Microsoft 365 Copilot on one public macro. It followed the steps and found real errors. It used the labels too loosely, so their wording was changed afterwards. The new wording has not been tried in Copilot again. The README of the prompts says what to watch. The whole VBA prompt was also tried with a small Claude model.
 
-**Not tested:** Copilot, ChatGPT and Gemini; Excel itself; reading macros directly from an `.xlsm` file; forms and buttons; programs with several files or more than about 100 lines; Windows and macOS.
+**Not tested:** messages 4 and 6 to 9 in Copilot, and whether it can make a file; Copilot in a company licence; ChatGPT and Gemini; the prompt for other languages in any of them; Excel itself; reading macros directly from an `.xlsm` file; forms and buttons; programs with several files or more than about 240 lines; Windows and macOS.
 
 ## Development
 

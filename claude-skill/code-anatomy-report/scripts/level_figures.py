@@ -4,7 +4,7 @@
   python3 level_figures.py --blocks block_inventory.csv --elements elements.csv
         --bricks brick_inventory.csv --backbone BACKBONE_FILE --root SOURCE --out figs
 
-elements.csv: element_id,name,block_id,bricks   (bricks separated by ;)
+elements.csv: element_id,name,block_id,bricks   (blocks and bricks separated by ;)
 brick_inventory.csv needs brick_id,name,source_locations (file:a-b;...),applications
 and may have decision (yes/no). Writes fig_stack, fig_shrinkage, fig_fanout (.tex).
 The fourth figure, the vertical slice, is written in the report with \\codeslice.
@@ -18,12 +18,12 @@ esc = lambda s: re.sub(r'([&%$#_{}])', r'\\\1', s)
 W = 700
 known = {k['brick_id'] for k in K}; ids = {b['block_id'] for b in B}
 for e in L2:
-    assert e['block_id'] in ids, f'{e["element_id"]}: unknown block {e["block_id"]}'
+    assert set(e['block_id'].split(';')) <= ids, f'{e["element_id"]}: unknown block {e["block_id"]}'
     for k in filter(None, e['bricks'].split(';')): assert k in known, f'{e["element_id"]}: unknown brick {k}'
 lonely = known - {k for e in L2 for k in e['bricks'].split(';')}
 if lonely: print('WARNING bricks used by no element:', sorted(lonely))
 # figure 1: stack
-has = {e['block_id'] for e in L2}; t = '\\begin{tikzpicture}[x=1bp,y=1bp]\n'; P = {}
+has = {b for e in L2 for b in e['block_id'].split(';')}; t = '\\begin{tikzpicture}[x=1bp,y=1bp]\n'; P = {}
 
 
 def row(items, y, key, name, style):
@@ -39,7 +39,7 @@ row(B, 260, 'block_id', 'name', lambda x: 'levelone' if x['block_id'] in has els
 row(L2, 130, 'element_id', 'name', lambda x: 'leveltwo'); row(K, 0, 'brick_id', 'name', lambda x: 'levelthree')
 for y, s in ((260, 'Level 1'), (130, 'Level 2'), (0, 'Level 3')): t += f'\\node[anchor=east,font=\\bfseries\\small] at (-6,{y}) {{{s}}};\n'
 for i, e in enumerate(L2):
-    t += f'\\draw[contains] ({P[e["block_id"]]}.south) -- ({P[e["element_id"]]}.north);\n'
+    for b in e['block_id'].split(';'): t += f'\\draw[contains] ({P[b]}.south) -- ({P[e["element_id"]]}.north);\n'
     for k in filter(None, e['bricks'].split(';')): t += f'\\draw[uses] ({P[e["element_id"]]}.south) -- ({P[k]}.north);\n'
 t += f'\\draw[contains] ({W/2-150},-62) -- +(30,0) node[right,font=\\small,text=black] {{contains}};\\draw[uses] ({W/2+30},-62) -- +(30,0) node[right,font=\\small,text=black] {{uses}};\n'
 open(os.path.join(o.out, 'fig_stack.tex'), 'w').write(t + '\\end{tikzpicture}\n')

@@ -108,6 +108,7 @@ for m, L in parsed.items():
                 for v in c['args'] or [dict(name='call', type='')]: edges.setdefault(('in:' + p['name'], 'in:' + c['name'], v['name'], 'arg'), set()).add(a)
                 if c['returns']: edges.setdefault(('in:' + c['name'], 'in:' + p['name'], 'return', 'return'), set()).add(a)
             elif c is p and re.search(rf'\b{w}\s*\(', b) and not re.match(rf'{w}\s*(\([^)]*\))?\s*=', b, re.I): edges.setdefault(('in:' + p['name'], 'in:' + p['name'], 'recursion', 'arg'), set()).add(a)
+    for x in {(x['line'], x['address'].split('(')[0]) for x in access if x['module'] == m and x['sheet'].startswith('the active sheet')}: risks.append((m, x[0], f'{x[1]} without a sheet: reads or writes the sheet that is active at that moment (in a sheet module: that sheet)'))
     # units for the deletion test: whole blocks and single statements inside procedures
     U, st = [], []
     for a, z, s, b in L:

@@ -4,7 +4,8 @@
   python3 vba_run.py MODULE.bas [MORE.bas ...] --book INPUT.xlsx --macro Main [--out OUTPUT.xlsx] [--timeout 60]
 
 INPUT.xlsx is not changed. LibreOffice is NOT Excel: it covers common Range, Cells,
-Worksheets and WorksheetFunction code, not Integer overflow (Excel stops with error 6, LibreOffice goes on), forms, charts, ActiveX, Outlook, ADO or Windows
+Worksheets and WorksheetFunction code, not Integer overflow in an intermediate product, copying one cell to another without .Value
+(Range("A1") = Range("B1") stays empty here), forms, charts, ActiveX, Outlook, ADO or Windows
 calls. Label results "MEASURED in LibreOffice" and confirm important ones in Excel.
 Prints SHEET!CELL: before -> after; exit code 1 if the macro stopped with an error.
 """
