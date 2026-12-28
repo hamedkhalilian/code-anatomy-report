@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1bp,y=1bp]
+\draw[flowlane] (8,8) rectangle (368,366);
+\node[anchor=south west,font=\footnotesize\bfseries,text=black!70] at (8,366) {read\_loans};
+\node[flowentry,minimum width=95bp,minimum height=23bp] (n1) at (250,344.5) {read\_loans( )};
+\node[flowhalts,minimum width=95bp,minimum height=23bp] (n2) at (74,218.5) {7: loans = []};
+\node[flowchanges,minimum width=203bp,minimum height=23bp] (n3) at (250,281.5) {8: with open(path, newline=\textquotedbl{}...};
+\node[flowchanges,minimum width=203bp,minimum height=23bp] (n4) at (243,218.5) {9: for row in csv.DictReader(f)};
+\node[flowchanges,minimum width=209bp,minimum height=23bp] (n5) at (123,155.5) {10: loans.append((row[\textquotedbl{}id\textquotedbl{}], ...};
+\node[flowremovable,minimum width=167bp,minimum height=23bp] (n6) at (123,92.5) {11: loans = sorted(loans)};
+\node[flowhalts,minimum width=113bp,minimum height=23bp] (n7) at (123,29.5) {12: return loans};
+\node[flowio,minimum width=71bp,minimum height=23bp] (n0) at (414,344.5) {loans.csv};
+\draw[flowdata,line width=0.68pt] (250,332.87) .. controls (250,324.74) and (250,313.26) .. (250,303.32) -- (250,293);
+\node[flowlabel] at (289.5,313) {path: str $\times$1};
+\draw[flowdata,line width=0.68pt] (82.535,206.87) .. controls (89.561,198.13) and (99.691,185.52) .. (108.06,175.1) -- (114.56,167);
+\node[flowlabel] at (143,187) {loans: list $\times$1};
+\draw[flowdata,line width=0.68pt] (248.78,269.87) .. controls (247.84,261.65) and (246.5,250.02) .. (245.35,240) -- (244.21,230);
+\node[flowlabel] at (303.5,250) {f: TextIOWrapper $\times$1};
+\draw[flowdata,line width=0.86pt] (228.84,206.99) .. controls (218.23,199.41) and (203.17,189.29) .. (189,182) .. controls (181.06,177.92) and (172.32,174.1) .. (163.86,170.72) -- (154.49,167.11);
+\node[flowlabel] at (254,187) {row: dict[str] $\times$3};
+\draw[flowloop,line width=0.79pt] (227.91,160.27) .. controls (239.79,159.37) and (247.5,157.79) .. (247.5,155.5) .. controls (247.5,153.96) and (244.02,152.74) .. (238.13,151.84) -- (227.91,150.73);
+\node[flowlabel] at (303.5,155.5) {loans: list[tuple] $\times$2};
+\draw[flowdata,line width=0.68pt] (123,143.87) .. controls (123,135.74) and (123,124.26) .. (123,114.32) -- (123,104);
+\node[flowlabel] at (179,124) {loans: list[tuple] $\times$1};
+\draw[flowdata,line width=0.68pt] (123,80.875) .. controls (123,72.74) and (123,61.264) .. (123,51.32) -- (123,41.004);
+\node[flowlabel] at (179,61) {loans: list[tuple] $\times$1};
+\draw[flowdata,line width=0.68pt] (392.23,332.97) .. controls (376.31,325.48) and (354.08,315.47) .. (334,308) .. controls (322.51,303.72) and (309.94,299.62) .. (298.11,295.99) -- (288.38,293.07);
+\node[flowlabel] at (387,313) {text $\times$1};
+\end{tikzpicture}

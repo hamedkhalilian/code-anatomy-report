@@ -1,0 +1,36 @@
+% Style of the code anatomy report. pdfLaTeX. Copy next to the .tex file.
+\NeedsTeXFormat{LaTeX2e}\ProvidesPackage{anatomy}
+\RequirePackage[T1]{fontenc}\RequirePackage[utf8]{inputenc}
+\IfFileExists{lmodern.sty}{\RequirePackage{lmodern}}{}
+\RequirePackage[margin=18mm]{geometry}\RequirePackage{amsmath,amssymb,booktabs,longtable,array,pdflscape,textcomp}
+\RequirePackage{algorithm,algpseudocode,listings,tikz}\RequirePackage[most]{tcolorbox}
+\usetikzlibrary{arrows.meta}
+\RequirePackage[hidelinks]{hyperref}
+\definecolor{levelcolorA}{HTML}{8A8F98}\definecolor{levelcolorB}{HTML}{1F4E79}\definecolor{levelcolorC}{HTML}{B45F06}\definecolor{levelcolorD}{HTML}{1B7F6B}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,numbers=left,numberstyle=\tiny\color{black!55},numbersep=6pt,showstringspaces=false,upquote=true,breaklines=true,showlines=true,extendedchars=true,literate={ä}{{\"a}}1{ö}{{\"o}}1{ü}{{\"u}}1{Ä}{{\"A}}1{Ö}{{\"O}}1{Ü}{{\"U}}1{ß}{{\ss}}1{é}{{\'e}}1{€}{{\texteuro}}1{–}{{--}}1{—}{{---}}1}
+% evidence labels
+\newcommand{\evid}[2]{{\footnotesize\sffamily\color{#1}[#2]}}
+\newcommand{\measured}{\evid{levelcolorD}{MEASURED}}\newcommand{\readsrc}{\evid{levelcolorB}{READ}}
+\newcommand{\inferred}{\evid{levelcolorC}{INFERRED}}\newcommand{\claimed}{\evid{red!70!black}{CLAIM}}
+\newcommand{\src}[1]{\hfill{\footnotesize\color{black!60}[#1]}}
+% \codeblock{id: name}{file}{first}{last}{BACKBONE|PARTLY BACKBONE|support}{explanation}
+\newcommand{\codeblock}[6]{\begin{tcolorbox}[breakable,enhanced,colback=white,colframe=levelcolorB,title={#1\hfill\footnotesize lines #3--#4 \textbar{} #5}]%
+\lstinputlisting[firstline=#3,lastline=#4,firstnumber=#3,xleftmargin=12pt]{#2}\tcblower #6\end{tcolorbox}}
+% \brick{id: name}{file}{first}{last}{mathematics}{syntax and reuse}{model and meaning}
+\newcommand{\brick}[7]{\begin{tcolorbox}[breakable,enhanced,colback=white,colframe=levelcolorD,title={#1}]%
+\textbf{Code}\lstinputlisting[firstline=#3,lastline=#4,firstnumber=#3,xleftmargin=12pt]{#2}\textbf{Mathematical form.} #5\par\smallskip\textbf{Syntax and reuse.} #6\par\smallskip\textbf{Model and meaning.} #7\end{tcolorbox}}
+% \codeslice{level 1 text}{level 2 text}{level 3 text}
+\newcommand{\codeslice}[3]{\begin{tcolorbox}[colframe=levelcolorB,colback=white,title={Level 1: the block}]#1\end{tcolorbox}\begin{center}$\downarrow$ contains\end{center}
+\begin{tcolorbox}[colframe=levelcolorC,colback=white,title={Level 2: the assembly}]#2\end{tcolorbox}\begin{center}$\downarrow$ uses\end{center}
+\begin{tcolorbox}[colframe=levelcolorD,colback=white,title={Level 3: the bricks}]#3\end{tcolorbox}}
+\newcommand{\fig}[1]{\begin{center}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{#1}}\end{center}}
+% \figh{share of page height}{file}: only if the labels stay at 6 pt or more
+\newcommand{\figh}[2]{\begin{center}\resizebox{!}{#1\textheight}{\input{#2}}\end{center}}
+\newcommand{\flowkey}{\noindent\footnotesize \textcolor{levelcolorB}{Blue}: the program halts without this statement. \textcolor{levelcolorC}{Orange, thick frame}: it runs, but the output changes. Dashed frame: removable alone. Thin black frame: not tested. \textcolor{red!75!black}{Dotted red arrow}: carried to the next pass of a loop. \textcolor{levelcolorD}{Green}: returned value. $\times n$: how often the reading statement ran.\normalsize\par}
+\tikzset{flowlane/.style={draw=black!25,fill=black!3,rounded corners=3pt},flowbox/.style={draw,font=\ttfamily\fontsize{8}{9}\selectfont,inner sep=1pt},
+flowhalts/.style={flowbox,fill=levelcolorB!15,draw=levelcolorB},flowchanges/.style={flowbox,fill=levelcolorC!20,draw=levelcolorC,line width=1.2pt},flowremovable/.style={flowbox,dashed,fill=white,draw=black!50},flowplain/.style={flowbox,fill=white,draw=black!70},
+flowentry/.style={flowbox,rounded corners=6pt,fill=white,draw=black,line width=.8pt},flowio/.style={flowbox,rounded corners=8pt,fill=black!80,text=white},
+flowdata/.style={-{Stealth[length=4pt]},draw=black!65},flowloop/.style={-{Stealth[length=4pt]},draw=red!75!black,densely dotted},flowreturn/.style={-{Stealth[length=4pt]},draw=levelcolorD},
+flowlabel/.style={align=center,font=\sffamily\fontsize{8}{9}\selectfont,fill=white,inner sep=.5pt},
+levelbox/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3pt},levelone/.style={levelbox,fill=levelcolorB!12,draw=levelcolorB},levelplain/.style={levelbox,dashed,draw=black!45,text=black!55},
+leveltwo/.style={levelbox,fill=levelcolorC!15,draw=levelcolorC},levelthree/.style={levelbox,fill=levelcolorD!12,draw=levelcolorD},contains/.style={-{Stealth[length=4pt]},draw=levelcolorB},uses/.style={-{Stealth[length=4pt]},draw=levelcolorD,densely dashed}}

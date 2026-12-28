@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=1bp]
+\draw[flowlane] (8,8) rectangle (516,240);
+\node[anchor=south west,font=\footnotesize\bfseries,text=black!70] at (8,240) {present\_value};
+\node[flowentry,minimum width=113bp,minimum height=23bp] (n0) at (349,218.5) {present\_value( )};
+\node[flowhalts,minimum width=107bp,minimum height=23bp] (n1) at (71,155.5) {22: value = 0.0};
+\node[flowchanges,minimum width=209bp,minimum height=23bp] (n2) at (249,155.5) {23: for t in range(1, years + 1)};
+\node[flowchanges,minimum width=209bp,minimum height=23bp] (n3) at (249,92.5) {24: value += payment / (1 + m...};
+\node[flowhalts,minimum width=113bp,minimum height=23bp] (n4) at (249,29.5) {25: return value};
+\draw[flowdata,line width=0.86pt] (330.96,206.92) .. controls (323.24,202.36) and (314.16,196.96) .. (306,192) .. controls (295.63,185.69) and (284.26,178.65) .. (274.43,172.5) -- (265.9,167.16);
+\node[flowlabel] at (347,187) {years: int $\times$3};
+\draw[flowdata,line width=1.27pt] (373.98,206.92) .. controls (379.96,203.13) and (385.59,198.21) .. (389,192) .. controls (399.48,172.88) and (375.91,155.27) .. (364,144) .. controls (346.13,127.09) and (321.68,115.28) .. (299.92,107.36) -- (290.46,104.09);
+\node[flowlabel] at (442,155.5) {market: float\\payment: float $\times$18};
+\draw[flowdata,line width=0.86pt] (93.207,143.98) .. controls (109.73,136.41) and (132.97,126.28) .. (154,119) .. controls (166.99,114.5) and (181.2,110.32) .. (194.58,106.68) -- (204.62,104.02);
+\node[flowlabel] at (199,124) {value: float $\times$3};
+\draw[flowdata,line width=1.27pt] (249,143.87) .. controls (249,135.74) and (249,124.26) .. (249,114.32) -- (249,104);
+\node[flowlabel] at (282.5,124) {t: int $\times$18};
+\draw[flowloop,line width=1.22pt] (353.91,97.267) .. controls (365.79,96.374) and (373.5,94.785) .. (373.5,92.5) .. controls (373.5,90.965) and (370.02,89.744) .. (364.13,88.837) -- (353.91,87.733);
+\node[flowlabel] at (421.5,92.5) {value: float $\times$15};
+\draw[flowdata,line width=0.86pt] (249,80.875) .. controls (249,72.74) and (249,61.264) .. (249,51.32) -- (249,41.004);
+\node[flowlabel] at (294,61) {value: float $\times$3};
+\end{tikzpicture}

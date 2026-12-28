@@ -1,0 +1,10 @@
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.0971\linewidth-1.8000\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.0914\linewidth-1.8000\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1086\linewidth-1.8000\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.0800\linewidth-1.8000\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1143\linewidth-1.8000\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.0686\linewidth-1.8000\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1314\linewidth-1.8000\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1371\linewidth-1.8000\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.0857\linewidth-1.8000\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.0857\linewidth-1.8000\tabcolsep\relax}@{}}\toprule
+\textbf{name} & \textbf{enters by} & \textbf{declared type} & \textbf{observed type} & \textbf{unit} & \textbf{default} & \textbf{allowed} & \textbf{if missing or wrong} & \textbf{lines} & \textbf{effect} \\\midrule\endhead\bottomrule\endfoot
+\texttt{path} & argument 1 & none & str & - & none & readable CSV with header & stops & 28, 44 & n/a \\
+\texttt{market} & argument 2 & float() at 44 & float & fraction per year & none & above -1 (not checked) & stops; -1 divides by zero & 36, 44 & -0.123 \% \\
+\texttt{fee} & default value & none & float & fraction of value & 0.01 & 0 to 1 (not checked) & cannot be missing & 28, 37 & -0.010 \% \\
+\texttt{id} & CSV column & text & str & - & none & any text & stops if column missing & 10, 11, 39 & n/a \\
+\texttt{principal} & CSV column & float() at 10 & float & money, no currency given & none & above 0 (not checked) & stops if not a number & 10, 35 & +1.000 \% \\
+\texttt{rate} & CSV column & float() at 10 & float & fraction per year & none & 0 or more (not checked) & stops if not a number & 10, 35 & +0.135 \% \\
+\texttt{years} & CSV column & int() at 10 & int & whole years & none & 1 or more (line 33) & stops & 10, 33, 35, 36 & +0.049 \% for +1 \\
+\end{longtable}}

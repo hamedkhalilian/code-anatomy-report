@@ -1,0 +1,1118 @@
+{
+ "source": "loans.py",
+ "sha256": "ccb1faccf647fc530b8e26edd1e15c75f79e799a43cfb08c1dc4f497ffa4425e",
+ "language": "Python 3.13.18",
+ "evidence": "MEASURED",
+ "truncated": false,
+ "run": {
+  "command": "python3 loans.py loans.csv 0.03",
+  "exit": 0,
+  "error": "",
+  "stdout": "A 12329.09 104117.98\nB 10000.00 45339.10\nC 7482.20 20952.58\nTOTAL 170409.66\n"
+ },
+ "nodes": [
+  {
+   "id": "1",
+   "kind": "statement",
+   "func": "<module>",
+   "line": 1,
+   "text": "\"\"\"Price a small loan book from a CSV file.\"\"\""
+  },
+  {
+   "id": "10",
+   "kind": "statement",
+   "func": "read_loans",
+   "line": 10,
+   "text": "loans.append((row[\"id\"], float(row[\"principal\"]), float(row[\"rate\"]), int(row[\"years\"])))"
+  },
+  {
+   "id": "11",
+   "kind": "statement",
+   "func": "read_loans",
+   "line": 11,
+   "text": "loans = sorted(loans)"
+  },
+  {
+   "id": "12",
+   "kind": "statement",
+   "func": "read_loans",
+   "line": 12,
+   "text": "return loans"
+  },
+  {
+   "id": "16",
+   "kind": "statement",
+   "func": "annuity",
+   "line": 16,
+   "text": "if rate == 0:"
+  },
+  {
+   "id": "17",
+   "kind": "statement",
+   "func": "annuity",
+   "line": 17,
+   "text": "return principal / years"
+  },
+  {
+   "id": "18",
+   "kind": "statement",
+   "func": "annuity",
+   "line": 18,
+   "text": "return principal * rate / (1 - (1 + rate) ** -years)"
+  },
+  {
+   "id": "22",
+   "kind": "statement",
+   "func": "present_value",
+   "line": 22,
+   "text": "value = 0.0"
+  },
+  {
+   "id": "23",
+   "kind": "statement",
+   "func": "present_value",
+   "line": 23,
+   "text": "for t in range(1, years + 1):"
+  },
+  {
+   "id": "24",
+   "kind": "statement",
+   "func": "present_value",
+   "line": 24,
+   "text": "value += payment / (1 + market) ** t"
+  },
+  {
+   "id": "25",
+   "kind": "statement",
+   "func": "present_value",
+   "line": 25,
+   "text": "return value"
+  },
+  {
+   "id": "29",
+   "kind": "statement",
+   "func": "main",
+   "line": 29,
+   "text": "loans = read_loans(path)"
+  },
+  {
+   "id": "30",
+   "kind": "statement",
+   "func": "main",
+   "line": 30,
+   "text": "loans = sorted(loans)"
+  },
+  {
+   "id": "31",
+   "kind": "statement",
+   "func": "main",
+   "line": 31,
+   "text": "total = 0.0"
+  },
+  {
+   "id": "32",
+   "kind": "statement",
+   "func": "main",
+   "line": 32,
+   "text": "for loan_id, principal, rate, years in loans:"
+  },
+  {
+   "id": "33",
+   "kind": "statement",
+   "func": "main",
+   "line": 33,
+   "text": "if years <= 0:"
+  },
+  {
+   "id": "35",
+   "kind": "statement",
+   "func": "main",
+   "line": 35,
+   "text": "payment = annuity(principal, rate, years)"
+  },
+  {
+   "id": "36",
+   "kind": "statement",
+   "func": "main",
+   "line": 36,
+   "text": "value = present_value(payment, years, market)"
+  },
+  {
+   "id": "37",
+   "kind": "statement",
+   "func": "main",
+   "line": 37,
+   "text": "value = value * (1 - fee)"
+  },
+  {
+   "id": "38",
+   "kind": "statement",
+   "func": "main",
+   "line": 38,
+   "text": "total += value"
+  },
+  {
+   "id": "39",
+   "kind": "statement",
+   "func": "main",
+   "line": 39,
+   "text": "print(f\"{loan_id} {payment:.2f} {value:.2f}\")"
+  },
+  {
+   "id": "40",
+   "kind": "statement",
+   "func": "main",
+   "line": 40,
+   "text": "print(f\"TOTAL {total:.2f}\")"
+  },
+  {
+   "id": "43",
+   "kind": "statement",
+   "func": "<module>",
+   "line": 43,
+   "text": "if __name__ == \"__main__\":"
+  },
+  {
+   "id": "44",
+   "kind": "statement",
+   "func": "<module>",
+   "line": 44,
+   "text": "main(sys.argv[1], float(sys.argv[2]))"
+  },
+  {
+   "id": "7",
+   "kind": "statement",
+   "func": "read_loans",
+   "line": 7,
+   "text": "loans = []"
+  },
+  {
+   "id": "8",
+   "kind": "statement",
+   "func": "read_loans",
+   "line": 8,
+   "text": "with open(path, newline=\"\") as f:"
+  },
+  {
+   "id": "9",
+   "kind": "statement",
+   "func": "read_loans",
+   "line": 9,
+   "text": "for row in csv.DictReader(f):"
+  },
+  {
+   "id": "args",
+   "kind": "io",
+   "func": null,
+   "line": null,
+   "text": "arguments"
+  },
+  {
+   "id": "default",
+   "kind": "io",
+   "func": null,
+   "line": null,
+   "text": "default values"
+  },
+  {
+   "id": "file:loans.csv",
+   "kind": "io",
+   "func": null,
+   "line": null,
+   "text": "loans.csv"
+  },
+  {
+   "id": "in:annuity",
+   "kind": "entry",
+   "func": "annuity",
+   "line": null,
+   "text": "annuity()"
+  },
+  {
+   "id": "in:main",
+   "kind": "entry",
+   "func": "main",
+   "line": null,
+   "text": "main()"
+  },
+  {
+   "id": "in:present_value",
+   "kind": "entry",
+   "func": "present_value",
+   "line": null,
+   "text": "present_value()"
+  },
+  {
+   "id": "in:read_loans",
+   "kind": "entry",
+   "func": "read_loans",
+   "line": null,
+   "text": "read_loans()"
+  },
+  {
+   "id": "stdout",
+   "kind": "io",
+   "func": null,
+   "line": null,
+   "text": "standard output"
+  }
+ ],
+ "edges": [
+  {
+   "from": "10",
+   "to": "10",
+   "var": "loans",
+   "kind": "data",
+   "count": 2,
+   "type": "list[tuple]",
+   "loop": true
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "var": "loans",
+   "kind": "data",
+   "count": 1,
+   "type": "list[tuple]",
+   "loop": false
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "var": "loans",
+   "kind": "data",
+   "count": 1,
+   "type": "list[tuple]",
+   "loop": false
+  },
+  {
+   "from": "12",
+   "to": "29",
+   "var": "return",
+   "kind": "return",
+   "count": 1,
+   "type": "list[tuple]",
+   "loop": false
+  },
+  {
+   "from": "17",
+   "to": "35",
+   "var": "return",
+   "kind": "return",
+   "count": 1,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "18",
+   "to": "35",
+   "var": "return",
+   "kind": "return",
+   "count": 2,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "22",
+   "to": "24",
+   "var": "value",
+   "kind": "data",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "23",
+   "to": "24",
+   "var": "t",
+   "kind": "data",
+   "count": 18,
+   "type": "int",
+   "loop": false
+  },
+  {
+   "from": "24",
+   "to": "24",
+   "var": "value",
+   "kind": "data",
+   "count": 15,
+   "type": "float",
+   "loop": true
+  },
+  {
+   "from": "24",
+   "to": "25",
+   "var": "value",
+   "kind": "data",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "25",
+   "to": "36",
+   "var": "return",
+   "kind": "return",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "29",
+   "to": "30",
+   "var": "loans",
+   "kind": "data",
+   "count": 1,
+   "type": "list[tuple]",
+   "loop": false
+  },
+  {
+   "from": "29",
+   "to": "in:read_loans",
+   "var": "path",
+   "kind": "arg",
+   "count": 1,
+   "type": "str",
+   "loop": false
+  },
+  {
+   "from": "30",
+   "to": "32",
+   "var": "loans",
+   "kind": "data",
+   "count": 1,
+   "type": "list[tuple]",
+   "loop": false
+  },
+  {
+   "from": "31",
+   "to": "38",
+   "var": "total",
+   "kind": "data",
+   "count": 1,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "32",
+   "to": "33",
+   "var": "years",
+   "kind": "data",
+   "count": 3,
+   "type": "int",
+   "loop": false
+  },
+  {
+   "from": "32",
+   "to": "35",
+   "var": "principal",
+   "kind": "data",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "32",
+   "to": "35",
+   "var": "rate",
+   "kind": "data",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "32",
+   "to": "35",
+   "var": "years",
+   "kind": "data",
+   "count": 3,
+   "type": "int",
+   "loop": false
+  },
+  {
+   "from": "32",
+   "to": "36",
+   "var": "years",
+   "kind": "data",
+   "count": 3,
+   "type": "int",
+   "loop": false
+  },
+  {
+   "from": "32",
+   "to": "39",
+   "var": "loan_id",
+   "kind": "data",
+   "count": 3,
+   "type": "str",
+   "loop": false
+  },
+  {
+   "from": "35",
+   "to": "36",
+   "var": "payment",
+   "kind": "data",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "35",
+   "to": "39",
+   "var": "payment",
+   "kind": "data",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "35",
+   "to": "in:annuity",
+   "var": "principal",
+   "kind": "arg",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "35",
+   "to": "in:annuity",
+   "var": "rate",
+   "kind": "arg",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "35",
+   "to": "in:annuity",
+   "var": "years",
+   "kind": "arg",
+   "count": 3,
+   "type": "int",
+   "loop": false
+  },
+  {
+   "from": "36",
+   "to": "37",
+   "var": "value",
+   "kind": "data",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "36",
+   "to": "in:present_value",
+   "var": "market",
+   "kind": "arg",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "36",
+   "to": "in:present_value",
+   "var": "payment",
+   "kind": "arg",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "36",
+   "to": "in:present_value",
+   "var": "years",
+   "kind": "arg",
+   "count": 3,
+   "type": "int",
+   "loop": false
+  },
+  {
+   "from": "37",
+   "to": "38",
+   "var": "value",
+   "kind": "data",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "37",
+   "to": "39",
+   "var": "value",
+   "kind": "data",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "38",
+   "to": "38",
+   "var": "total",
+   "kind": "data",
+   "count": 2,
+   "type": "float",
+   "loop": true
+  },
+  {
+   "from": "38",
+   "to": "40",
+   "var": "total",
+   "kind": "data",
+   "count": 1,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "39",
+   "to": "stdout",
+   "var": "text",
+   "kind": "io",
+   "count": 3,
+   "type": "",
+   "loop": false
+  },
+  {
+   "from": "40",
+   "to": "stdout",
+   "var": "text",
+   "kind": "io",
+   "count": 1,
+   "type": "",
+   "loop": false
+  },
+  {
+   "from": "44",
+   "to": "in:main",
+   "var": "market",
+   "kind": "arg",
+   "count": 1,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "44",
+   "to": "in:main",
+   "var": "path",
+   "kind": "arg",
+   "count": 1,
+   "type": "str",
+   "loop": false
+  },
+  {
+   "from": "7",
+   "to": "10",
+   "var": "loans",
+   "kind": "data",
+   "count": 1,
+   "type": "list",
+   "loop": false
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "var": "f",
+   "kind": "data",
+   "count": 1,
+   "type": "TextIOWrapper",
+   "loop": false
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "var": "row",
+   "kind": "data",
+   "count": 3,
+   "type": "dict[str]",
+   "loop": false
+  },
+  {
+   "from": "args",
+   "to": "44",
+   "var": "argv",
+   "kind": "io",
+   "count": 1,
+   "type": "",
+   "loop": false
+  },
+  {
+   "from": "default",
+   "to": "in:main",
+   "var": "fee",
+   "kind": "arg",
+   "count": 1,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "file:loans.csv",
+   "to": "8",
+   "var": "text",
+   "kind": "io",
+   "count": 1,
+   "type": "",
+   "loop": false
+  },
+  {
+   "from": "in:annuity",
+   "to": "16",
+   "var": "rate",
+   "kind": "data",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "in:annuity",
+   "to": "17",
+   "var": "principal",
+   "kind": "data",
+   "count": 1,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "in:annuity",
+   "to": "17",
+   "var": "years",
+   "kind": "data",
+   "count": 1,
+   "type": "int",
+   "loop": false
+  },
+  {
+   "from": "in:annuity",
+   "to": "18",
+   "var": "principal",
+   "kind": "data",
+   "count": 2,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "in:annuity",
+   "to": "18",
+   "var": "rate",
+   "kind": "data",
+   "count": 2,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "in:annuity",
+   "to": "18",
+   "var": "years",
+   "kind": "data",
+   "count": 2,
+   "type": "int",
+   "loop": false
+  },
+  {
+   "from": "in:main",
+   "to": "29",
+   "var": "path",
+   "kind": "data",
+   "count": 1,
+   "type": "str",
+   "loop": false
+  },
+  {
+   "from": "in:main",
+   "to": "36",
+   "var": "market",
+   "kind": "data",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "in:main",
+   "to": "37",
+   "var": "fee",
+   "kind": "data",
+   "count": 3,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "in:present_value",
+   "to": "23",
+   "var": "years",
+   "kind": "data",
+   "count": 3,
+   "type": "int",
+   "loop": false
+  },
+  {
+   "from": "in:present_value",
+   "to": "24",
+   "var": "market",
+   "kind": "data",
+   "count": 18,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "in:present_value",
+   "to": "24",
+   "var": "payment",
+   "kind": "data",
+   "count": 18,
+   "type": "float",
+   "loop": false
+  },
+  {
+   "from": "in:read_loans",
+   "to": "8",
+   "var": "path",
+   "kind": "data",
+   "count": 1,
+   "type": "str",
+   "loop": false
+  }
+ ],
+ "hits": {
+  "1": 1,
+  "7": 1,
+  "8": 2,
+  "9": 4,
+  "10": 3,
+  "11": 1,
+  "12": 1,
+  "16": 3,
+  "17": 1,
+  "18": 2,
+  "22": 3,
+  "23": 21,
+  "24": 18,
+  "25": 3,
+  "29": 1,
+  "30": 1,
+  "31": 1,
+  "32": 4,
+  "33": 3,
+  "35": 3,
+  "36": 3,
+  "37": 3,
+  "38": 3,
+  "39": 3,
+  "40": 1,
+  "43": 1,
+  "44": 1
+ },
+ "never_ran": [
+  34
+ ],
+ "vars": [
+  {
+   "func": "annuity",
+   "name": "principal",
+   "types": [
+    "float"
+   ],
+   "count": 3,
+   "lo": 20000.0,
+   "hi": 100000.0,
+   "examples": []
+  },
+  {
+   "func": "annuity",
+   "name": "rate",
+   "types": [
+    "float"
+   ],
+   "count": 3,
+   "lo": 0.0,
+   "hi": 0.06,
+   "examples": []
+  },
+  {
+   "func": "annuity",
+   "name": "return",
+   "types": [
+    "float"
+   ],
+   "count": 3,
+   "lo": 7482.196255811026,
+   "hi": 12329.094433013643,
+   "examples": []
+  },
+  {
+   "func": "annuity",
+   "name": "years",
+   "types": [
+    "int"
+   ],
+   "count": 3,
+   "lo": 3,
+   "hi": 10,
+   "examples": []
+  },
+  {
+   "func": "main",
+   "name": "fee",
+   "types": [
+    "float"
+   ],
+   "count": 1,
+   "lo": 0.01,
+   "hi": 0.01,
+   "examples": []
+  },
+  {
+   "func": "main",
+   "name": "loan_id",
+   "types": [
+    "str"
+   ],
+   "count": 3,
+   "lo": null,
+   "hi": null,
+   "examples": [
+    "'A'",
+    "'B'",
+    "'C'"
+   ]
+  },
+  {
+   "func": "main",
+   "name": "loans",
+   "types": [
+    "list[tuple]"
+   ],
+   "count": 2,
+   "lo": null,
+   "hi": null,
+   "examples": [
+    "[('A', 100000.0, 0.04, 10), ('B', 50000.0,..."
+   ]
+  },
+  {
+   "func": "main",
+   "name": "market",
+   "types": [
+    "float"
+   ],
+   "count": 1,
+   "lo": 0.03,
+   "hi": 0.03,
+   "examples": []
+  },
+  {
+   "func": "main",
+   "name": "path",
+   "types": [
+    "str"
+   ],
+   "count": 1,
+   "lo": null,
+   "hi": null,
+   "examples": [
+    "'loans.csv'"
+   ]
+  },
+  {
+   "func": "main",
+   "name": "payment",
+   "types": [
+    "float"
+   ],
+   "count": 3,
+   "lo": 7482.196255811026,
+   "hi": 12329.094433013643,
+   "examples": []
+  },
+  {
+   "func": "main",
+   "name": "principal",
+   "types": [
+    "float"
+   ],
+   "count": 3,
+   "lo": 20000.0,
+   "hi": 100000.0,
+   "examples": []
+  },
+  {
+   "func": "main",
+   "name": "rate",
+   "types": [
+    "float"
+   ],
+   "count": 3,
+   "lo": 0.0,
+   "hi": 0.06,
+   "examples": []
+  },
+  {
+   "func": "main",
+   "name": "total",
+   "types": [
+    "float"
+   ],
+   "count": 4,
+   "lo": 0.0,
+   "hi": 170409.6637333724,
+   "examples": []
+  },
+  {
+   "func": "main",
+   "name": "value",
+   "types": [
+    "float"
+   ],
+   "count": 6,
+   "lo": 20952.58303585016,
+   "hi": 105169.67630737006,
+   "examples": []
+  },
+  {
+   "func": "main",
+   "name": "years",
+   "types": [
+    "int"
+   ],
+   "count": 3,
+   "lo": 3,
+   "hi": 10,
+   "examples": []
+  },
+  {
+   "func": "present_value",
+   "name": "market",
+   "types": [
+    "float"
+   ],
+   "count": 3,
+   "lo": 0.03,
+   "hi": 0.03,
+   "examples": []
+  },
+  {
+   "func": "present_value",
+   "name": "payment",
+   "types": [
+    "float"
+   ],
+   "count": 3,
+   "lo": 7482.196255811026,
+   "hi": 12329.094433013643,
+   "examples": []
+  },
+  {
+   "func": "present_value",
+   "name": "return",
+   "types": [
+    "float"
+   ],
+   "count": 3,
+   "lo": 21164.225288737536,
+   "hi": 105169.67630737006,
+   "examples": []
+  },
+  {
+   "func": "present_value",
+   "name": "t",
+   "types": [
+    "int"
+   ],
+   "count": 18,
+   "lo": 1,
+   "hi": 10,
+   "examples": []
+  },
+  {
+   "func": "present_value",
+   "name": "value",
+   "types": [
+    "float"
+   ],
+   "count": 21,
+   "lo": 0.0,
+   "hi": 105169.67630737006,
+   "examples": []
+  },
+  {
+   "func": "present_value",
+   "name": "years",
+   "types": [
+    "int"
+   ],
+   "count": 3,
+   "lo": 3,
+   "hi": 10,
+   "examples": []
+  },
+  {
+   "func": "read_loans",
+   "name": "f",
+   "types": [
+    "TextIOWrapper"
+   ],
+   "count": 1,
+   "lo": null,
+   "hi": null,
+   "examples": [
+    "<_io.TextIOWrapper name='loans.csv' mode='..."
+   ]
+  },
+  {
+   "func": "read_loans",
+   "name": "loans",
+   "types": [
+    "list",
+    "list[tuple]"
+   ],
+   "count": 5,
+   "lo": null,
+   "hi": null,
+   "examples": [
+    "[]",
+    "[('B', 50000.0, 0.0, 5)]",
+    "[('B', 50000.0, 0.0, 5), ('A', 100000.0, 0..."
+   ]
+  },
+  {
+   "func": "read_loans",
+   "name": "path",
+   "types": [
+    "str"
+   ],
+   "count": 1,
+   "lo": null,
+   "hi": null,
+   "examples": [
+    "'loans.csv'"
+   ]
+  },
+  {
+   "func": "read_loans",
+   "name": "return",
+   "types": [
+    "list[tuple]"
+   ],
+   "count": 1,
+   "lo": null,
+   "hi": null,
+   "examples": [
+    "[('A', 100000.0, 0.04, 10), ('B', 50000.0,..."
+   ]
+  },
+  {
+   "func": "read_loans",
+   "name": "row",
+   "types": [
+    "dict[str]"
+   ],
+   "count": 3,
+   "lo": null,
+   "hi": null,
+   "examples": [
+    "{'id': 'B', 'principal': '50000', 'rate': ...",
+    "{'id': 'A', 'principal': '100000', 'rate':...",
+    "{'id': 'C', 'principal': '20000', 'rate': ..."
+   ]
+  }
+ ]
+}

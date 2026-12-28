@@ -1,0 +1,50 @@
+{
+ "call_sites": {
+  "is_zero": [
+   12
+  ],
+  "equal_parts": [
+   13
+  ],
+  "annuity": [
+   15
+  ],
+  "discounted": [
+   18
+  ],
+  "net": [
+   19
+  ],
+  "add": [
+   20,
+   18
+  ]
+ },
+ "applications": {
+  "is_zero": 3,
+  "equal_parts": 1,
+  "annuity": 2,
+  "discounted": 18,
+  "net": 3,
+  "add": 21
+ },
+ "matrix": {
+  "E0": {},
+  "E1": {},
+  "E2": {},
+  "E3": {
+   "is_zero": 3,
+   "equal_parts": 1,
+   "annuity": 2
+  },
+  "E4": {
+   "discounted": 18,
+   "add": 18
+  },
+  "E5": {
+   "net": 3,
+   "add": 3
+  },
+  "E6": {}
+ }
+}

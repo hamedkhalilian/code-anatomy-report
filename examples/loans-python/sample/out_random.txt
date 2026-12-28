@@ -1,0 +1,2 @@
+300 files: 300 same bytes.
+71 of the files contain a repeated name.

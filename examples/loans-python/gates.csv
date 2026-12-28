@@ -1,0 +1,29 @@
+nr,group,gate,result,evidence
+1,Level 1,"Does the partition cover every line of every file, with zero gaps and zero overlaps?",yes,"check_partition.py: 44 lines, 7 blocks"
+2,Level 1,"Is the coverage proof stated numerically, per file and in total?",yes,section 5
+3,Level 1,Does every block carry a name describing what it accomplishes?,yes,section 5
+4,Level 1,Does every non-backbone block state what it buys?,yes,B1 and B5 say it
+5,Level 2,"Was the deletion test applied to every block, and iterated to the fixed point?",yes,deletion.json; both directions
+6,Level 2,Are blocks whose status changed between the first pass and the fixed point reported?,yes,section 6: only lines 11 and 30
+7,Level 2,Does the extracted backbone file run and produce the target output?,yes,run_all.sh compares 3 samples
+8,Level 2,"Where the output is a file, is it byte-identical to the real system's?",yes,cmp on 3 samples
+9,Level 2,"Does the backbone contain assembly only, with every formula pushed down?",partly,reading and printing stay in the backbone; formulas are out
+10,Level 3,"Is every brick irreducible, and applied rather than applying?",yes,line 24 is split into K4 and K6
+11,Level 3,"Does every brick have a test reproducing its real use-site value, and does it pass?",yes,"6 of 6, expected values from exact fractions"
+12,Level 3,Are call-site counts and application counts both reported?,yes,counted by brick_usage.py
+13,Level 3,Is the usage matrix complete?,yes,section 8
+14,Report and graphic,"Is all code pulled from source rather than transcribed, and is the generator delivered?",partly,"code, tables and counts yes; some numbers in the prose are typed"
+15,Report and graphic,Does the rendered line count per file equal that file's line count?,yes,44 of 44 by ranges
+16,Report and graphic,"Does every brick have all four panels, including syntax-for-reuse?",yes,K4 and K6 share the card of line 24
+17,Report and graphic,"Do all four figures exist, with labelled relations and non-backbone regions marked?",yes,section 8
+18,Report and graphic,Do all LaTeX files compile with zero errors and no overfull box above 20pt?,yes,check_pdf.py
+19,"Sample run, inputs, algorithm, data flow, PDF","Did the program really run, and does every printed output come from a saved file? If not, does page 1 say NOT RUN and why?",yes,run_all.sh; sample folder
+20,"Sample run, inputs, algorithm, data flow, PDF","Is there a normal, an edge and a failing case?",yes,"normal, 2 edge, 1 error"
+21,"Sample run, inputs, algorithm, data flow, PDF","Does every input have a declared and an observed type, or a stated reason why one is missing?",yes,section 2
+22,"Sample run, inputs, algorithm, data flow, PDF","Were hidden inputs searched for, and is the result stated even if it is ""none""?",yes,folder and encoding found
+23,"Sample run, inputs, algorithm, data flow, PDF","Does every algorithm step point to source lines, and does every backbone line belong to a step?",yes,bracketed lines in section 3
+24,"Sample run, inputs, algorithm, data flow, PDF",Does the second implementation reproduce the target output?,yes,"300 random files; written by a separate agent"
+25,"Sample run, inputs, algorithm, data flow, PDF","Was the data-flow graph generated from flow.json, with name, type and count on its arrows?",yes,flow.json
+26,"Sample run, inputs, algorithm, data flow, PDF",Is every label in every figure at least 6 pt in the finished PDF?,yes,check_pdf.py; line numbers are smaller
+27,"Sample run, inputs, algorithm, data flow, PDF",Was every PDF page looked at as an image?,yes,viewed by the author; an earlier build also by the referee
+28,"Sample run, inputs, algorithm, data flow, PDF",Is there one PDF that contains everything?,yes,this file

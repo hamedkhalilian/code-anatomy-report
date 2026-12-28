@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=1bp]
+\draw[flowlane] (8,8) rectangle (576,134);
+\node[anchor=south west,font=\footnotesize\bfseries,text=black!70] at (8,134) {annuity};
+\node[flowentry,minimum width=77bp,minimum height=23bp] (n0) at (244,112.5) {annuity( )};
+\node[flowhalts,minimum width=113bp,minimum height=23bp] (n1) at (75,29.5) {16: if rate == 0};
+\node[flowhalts,minimum width=185bp,minimum height=23bp] (n2) at (244,29.5) {17: return principal / years};
+\node[flowhalts,minimum width=209bp,minimum height=23bp] (n3) at (461,29.5) {18: return principal * rate /...};
+\draw[flowdata,line width=0.86pt] (205.32,103.36) .. controls (189.31,99.243) and (170.83,93.506) .. (155,86) .. controls (133.22,75.673) and (110.88,59.631) .. (95.367,47.445) -- (87.495,41.132);
+\node[flowlabel] at (197,71) {rate: float $\times$3};
+\draw[flowdata,line width=0.68pt] (244,100.91) .. controls (244,88.419) and (244,67.35) .. (244,51.507) -- (244,41.092);
+\node[flowlabel] at (285,71) {principal: float\\years: int $\times$1};
+\draw[flowdata,line width=0.79pt] (282.86,101.17) .. controls (298.01,96.871) and (315.44,91.578) .. (331,86) .. controls (365,73.807) and (402.88,57.287) .. (428.94,45.447) -- (438.31,41.157);
+\node[flowlabel] at (443,71) {principal: float\\rate: float\\years: int $\times$2};
+\end{tikzpicture}

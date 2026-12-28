@@ -1,0 +1,50 @@
+{
+ "view_a": {
+  "width": 854.29,
+  "height": 242.0,
+  "scale": 0.84,
+  "landscape": true,
+  "nodes": 9,
+  "warning": ""
+ },
+ "view_module": {
+  "width": 246.0,
+  "height": 107.0,
+  "scale": 1,
+  "landscape": false,
+  "nodes": 2,
+  "warning": ""
+ },
+ "view_annuity": {
+  "width": 584.0,
+  "height": 142.0,
+  "scale": 0.85,
+  "landscape": false,
+  "nodes": 4,
+  "warning": ""
+ },
+ "view_main": {
+  "width": 573.0,
+  "height": 631.0,
+  "scale": 0.86,
+  "landscape": false,
+  "nodes": 13,
+  "warning": ""
+ },
+ "view_present_value": {
+  "width": 524.0,
+  "height": 248.0,
+  "scale": 0.94,
+  "landscape": false,
+  "nodes": 5,
+  "warning": ""
+ },
+ "view_read_loans": {
+  "width": 449.5,
+  "height": 374.0,
+  "scale": 1,
+  "landscape": false,
+  "nodes": 8,
+  "warning": ""
+ }
+}

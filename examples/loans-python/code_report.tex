@@ -1,0 +1,122 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{anatomy}
+\input{figs/values.tex}
+\title{\texttt{loans.py}\\\large Price a small loan book from a CSV file}\author{}\date{28 December 2026}
+\begin{document}\maketitle
+\section*{Summary}
+The program reads a list of loans, works out the yearly payment of each one, and values those payments at a market interest rate. It prints one line per loan and the total.
+\begin{itemize}
+\item \textbf{Target output:} everything printed, that is one line per loan (line 39) and the total (line 40) \readsrc
+\item \textbf{Entry scenario:} started from the command line with a file and a market rate, \valLanguage.
+\item \textbf{Main result:} on the sample the total is 170409.66 \measured
+\item \textbf{Finding 1:} the list is sorted twice, at lines \valPartners. Either sort can go, but not both \measured
+\item \textbf{Finding 2:} the fee of 1\,\% is a default value at line 28. The command line cannot change it \readsrc
+\item \textbf{Finding 3:} only \texttt{years} is checked. A market rate of $-1$, or a contract rate very close to zero, ends in a division by zero \measured
+\item \textbf{Not checked:} real data, negative rates, other Python versions, very large files.
+\end{itemize}
+\noindent Labels: \measured{} a run showed it; \readsrc{} it stands in the source; \inferred{} reasoned from the source; \claimed{} about the domain. All data are synthetic. Domain (loan valuation) and target were inferred from the code. Source SHA-256:\\{\scriptsize\texttt{\valSha}}
+\tableofcontents\clearpage
+\part*{Part A: the overview}\addcontentsline{toc}{part}{Part A: the overview}
+\section{Sample run \measured}
+\noindent\begin{minipage}[t]{.47\textwidth}\textbf{Normal:} \texttt{loans.csv}\lstinputlisting[numbers=none]{sample/loans.csv}\end{minipage}\hfill
+\begin{minipage}[t]{.47\textwidth}\textbf{Output,} exit code \valExit, \input{sample/time.txt}\lstinputlisting[numbers=none]{sample/out_normal.txt}\end{minipage}
+
+\noindent Command: \texttt{python3 loans.py loans.csv 0.03}
+
+\medskip\noindent\begin{minipage}[t]{.47\textwidth}\textbf{Edge, equal names:} \texttt{equal\_ids.csv}\lstinputlisting[numbers=none]{sample/equal_ids.csv}\end{minipage}\hfill
+\begin{minipage}[t]{.47\textwidth}\textbf{Output}\lstinputlisting[numbers=none]{sample/out_equal_ids.txt}\end{minipage}
+
+\noindent The smaller loan A comes first: equal names are ordered by amount, because line 11 compares whole records.
+
+\medskip\noindent\textbf{Edge, header only:} \texttt{python3 loans.py empty.csv 0.03}\lstinputlisting[numbers=none]{sample/out_empty.txt}
+\noindent\textbf{Error, \texttt{years = 0}:} \texttt{python3 loans.py bad.csv 0.03}\lstinputlisting[numbers=none]{sample/out_error.txt}
+\noindent\textbf{Loan C by hand:} $a=\frac{20000\cdot0.06}{1-1.06^{-3}}=7482.196256$; before the fee $a\cdot\frac{1-1.03^{-3}}{0.03}=21164.225289$; after the fee $0.99\cdot21164.225289=20952.583$, printed as 20952.58.
+\section{Inputs and types}
+\input{figs/vars.tex}
+\noindent \textit{Effect:} relative change of \texttt{TOTAL} when this input alone is multiplied by 1.01, or raised by 1 for \texttt{years} \measured. It holds near this sample only. Units are \claimed: the code never states them. \textbf{Hidden inputs} \readsrc: the current folder, for a relative file name; the text encoding of the file, which follows the system settings (line 8). No clock, random numbers or network.
+
+\medskip\noindent\textbf{Everything seen during the normal run} \measured: parameters, results and intermediate values. The source declares no types; the only default is \texttt{fee=0.01}. \textit{Times} counts how often a value was assigned.
+\input{figs/observed.tex}
+\section{The algorithm}
+\begin{algorithm}[H]\caption{Price a loan book}\begin{algorithmic}[1]
+\Require a CSV file with columns $\mathit{id}$, $P$ (\texttt{principal}), $c$ (\texttt{rate}), $n$ (\texttt{years}); market rate $i>-1$. Rates are fractions per year; payments come at the end of each year $t=1,\dots,n$.
+\Ensure one printed line per loan and one total line
+\State take the file name and $i$ from the command line; fee $\varphi\gets0.01$ \src{2--3, 28, 43--44}
+\State read all rows by column name; a malformed number stops here, before any output \src{6--10, 29}
+\State sort by $\mathit{id}$; equal names by $P$, then $c$, then $n$ \src{11--12, 30}
+\State $V\gets0$ \src{31}
+\For{each loan $(\mathit{id},P,c,n)$} \src{32}
+\If{$n\le0$} \textbf{stop} with an error; lines already printed stay \src{33--34}\EndIf
+\State $a\gets P/n$ if $c$ is exactly 0, otherwise $a\gets Pc\,/\,(1-(1+c)^{-n})$ \src{15--18, 35}
+\State $s\gets0$; for $t=1,\dots,n$: $s\gets s+a\,/\,(1+i)^t$ \src{21--25, 36}
+\State $v\gets(1-\varphi)\,s$ \src{37}
+\State $V\gets V+v$ \src{38}
+\State print $\mathit{id}$, $a$, $v$, separated by blanks, two decimals: \texttt{A 12329.09 104117.98} \src{39}
+\EndFor
+\State print the word \texttt{TOTAL} and $V$, two decimals: \texttt{TOTAL 170409.66} \src{40}
+\end{algorithmic}\end{algorithm}
+\noindent No separate flow chart is needed: there are two decisions, and the only early exit is the error in step 6. Rounding happens only in printing. \textbf{Invariants:} after $k$ loans $V$ is the net value of the first $k$ sorted loans; after $t$ years $s$ is the present value of the first $t$ payments. \textbf{Termination:} both loops run over finite lists. \textbf{Cost:} time $O(m\log m+\sum_j n_j)$ and memory $O(m)$ for $m$ loans; line 24 ran \hits{24} times, which equals $\sum_j n_j=10+5+3$ \measured.
+
+\noindent\textbf{The idea.} A loan is worth what its future payments are worth today. The contract fixes the payments; the market rate shrinks each one, and more so the later it comes. Before the fee, a loan is worth more than was lent exactly when the market rate is below the contract rate. The obvious alternative is the closed formula $a\,(1-(1+i)^{-n})/i$, which needs no inner loop but fails at $i=0$.
+
+\noindent\textbf{Independent check.} A separate AI agent that never saw the code wrote a second program from this description alone. Comparison on random files with and without repeated names \measured:\lstinputlisting[numbers=none]{sample/out_random.txt}
+\noindent An earlier, shorter description had failed this test: the word \texttt{TOTAL} and the order of equal names were missing. Points that remain open: rounding of exact halves, spaces in names, and file encoding.
+\clearpage
+\begin{landscape}\section{Data-flow graph}
+\noindent\textbf{View A: the whole program} \measured
+\fig{figs/view_a.tex}
+\noindent \textbf{Most influential path:} \texttt{principal} goes from the file through \texttt{annuity} and \texttt{present\_value} into the total. \textbf{Where paths meet:} in \texttt{main}. \textbf{Where to look first} if the total is wrong: the value returned by \texttt{present\_value}, because it joins contract and market.
+
+\medskip\flowkey
+\noindent\footnotesize A statement that mentions a variable twice counts once.
+\end{landscape}
+\noindent\textbf{View B: inside \texttt{main}}
+\fig{figs/view_main.tex}
+\clearpage\noindent\textbf{View C: the other functions}
+\figh{.40}{figs/view_read_loans.tex}\fig{figs/view_annuity.tex}\figh{.26}{figs/view_present_value.tex}
+\clearpage
+\part*{Part B: the three levels}\addcontentsline{toc}{part}{Part B: the three levels}
+\section{Level 1: the whole code}
+\lstinputlisting[numbers=none]{sample/out_partition.txt}
+\codeblock{B1: Imports}{source/loans.py}{1}{5}{PARTLY BACKBONE}{Loads the CSV reader and access to the arguments. Line 1 is a docstring. The result does not need it; it tells a new reader, and the command \texttt{help()}, what the file is for.}
+\codeblock{B2: Read and sort loans}{source/loans.py}{6}{14}{BACKBONE}{Turns text rows into typed records and orders them. The conversions at line 10 stop the program if a number is malformed.}
+\codeblock{B3: Yearly payment}{source/loans.py}{15}{20}{BACKBONE}{Finds the constant payment that repays the loan. A rate of zero needs its own rule, because the general formula would divide by zero.}
+\codeblock{B4: Present value}{source/loans.py}{21}{27}{BACKBONE}{Adds the discounted payments of all years.}
+\codeblock{B5: Prepare and guard}{source/loans.py}{28}{34}{PARTLY BACKBONE}{Gets the loans, starts the total and opens the loop. The second sort at line 30 protects \texttt{main} if \texttt{read\_loans} ever stops sorting; today it changes nothing. The guard at 33--34 never fires on valid data. It buys two things: a clear message for 0 years, and protection against negative years, which would otherwise give a negative payment and the value 0 without any error.}
+\codeblock{B6: Price and report}{source/loans.py}{35}{42}{BACKBONE}{Values one loan, takes off the fee, adds to the total and prints. Only the printed text is rounded.}
+\codeblock{B7: Start}{source/loans.py}{43}{44}{BACKBONE}{Passes the two arguments on. The fee is not passed, so its default applies.}
+\section{Level 2: the backbone}
+Target: \valTarget. Of \valStatements{} statements, \valHalts{} halt the program when deleted, \valChanges{} change the output and \valRemovable{} are removable alone \measured. Deleting from the end removes line 30 and keeps 11; deleting from the start does the opposite. All other lines have the same grade in the first pass and at the fixed point. Not exercised by the normal sample: line \valNeverRan; the error sample reaches it.
+
+The script removed the lines that can go. I then moved every formula to \texttt{loans\_L3\_bricks.py} and wrote the three short functions into the main one. The output is identical on the normal, the empty and the equal-names sample \measured.
+\lstinputlisting[language=Python]{loans_L2_backbone.py}
+\begin{itemize}
+\item \textbf{Lines 1--9, read and sort:} opens the file, turns each row into a record, sorts once. No brick.
+\item \textbf{Lines 10--11, start and loop:} binds the total to 0 and goes through the records.
+\item \textbf{Lines 12--15, payment rule:} K1 decides; then K2 or K3 is applied, never both.
+\item \textbf{Lines 16--18, years:} the inner loop applies K4 and folds with K6.
+\item \textbf{Lines 19--22, result:} applies K5, folds with K6 again, prints. The two-decimal format stays here because it belongs to the output.
+\item \textbf{Line 23, start:} hands over the two arguments.
+\end{itemize}
+\section{Level 3: the bricks}
+\lstinputlisting[language=Python]{loans_L3_bricks.py}
+\brick{K1: zero-rate test}{source/loans.py}{16}{16}{the predicate $c=0$}{A comparison gives a truth value; \texttt{==} with a decimal number is exact.}{Decides which formula applies. Exactness matters: at $c=10^{-17}$ the test says no, and line 18 divides by zero \measured. A tolerance would be safer.}
+\brick{K2: equal instalments}{source/loans.py}{17}{17}{$a=P/n$}{\texttt{/} always gives a decimal number in Python 3, also for whole numbers.}{Without interest the loan is repaid in equal parts. It is the limit of K3 for $c\to0$.}
+\brick{K3: annuity}{source/loans.py}{18}{18}{$a=\dfrac{P\,c}{1-(1+c)^{-n}}$}{\texttt{**} accepts a minus sign on its right, so \texttt{** -years} needs no brackets. The function has no side effects and can be copied as it is.}{Equal payments at the end of each year \claimed. $c$ and $n$ must use the same time unit; monthly payments would need $c/12$ and $12n$.}
+\brick{K4: discounted payment; K6: add}{source/loans.py}{24}{24}{$\dfrac{a}{(1+i)^t}$, then $s\leftarrow s+\cdot$}{One line holds two bricks: \texttt{+=} is the fold, the right side is the discounted payment.}{One flat market rate for all years \claimed. The first payment comes after one full year. Starting at $t=0$ would make every loan too expensive.}
+\brick{K5: fee deduction}{source/loans.py}{37}{37}{$v=(1-\varphi)\,s$}{Reuses the name \texttt{value}, so its meaning changes from gross to net at this line.}{The fee is a share of the present value, not of the principal \readsrc.}
+\brick{K6: add, second use}{source/loans.py}{38}{38}{$V\leftarrow V+v$}{The usual accumulator; it needs the start value at line 31.}{Adds unrounded values. The printed rows need not add up to the printed total; the gap can grow by up to half a cent per loan.}
+\noindent\textbf{Tests} against values computed separately from the formulas: \input{sample/out_bricks.txt}
+\begin{landscape}\section{How the levels fit together}
+\fig{figs/fig_stack.tex}
+\noindent\begin{minipage}{.52\linewidth}\textbf{Shrinkage}\fig{figs/fig_shrinkage.tex}\end{minipage}\hfill\begin{minipage}{.45\linewidth}\textbf{How often each brick runs} (log scale)\fig{figs/fig_fanout.tex}\end{minipage}
+\end{landscape}
+\noindent\textbf{One vertical slice: the present value}\par\medskip
+\codeslice{\lstinputlisting[firstline=21,lastline=25,firstnumber=21,xleftmargin=12pt]{source/loans.py}}{A loop over the years $t=1,\dots,n$; the start value 0; the returned sum.}{K4, applied $n$ times: $a/(1+i)^t$. K6, applied $n$ times: $s\leftarrow s+\cdot$}
+\medskip\noindent\textbf{Usage matrix:} applications in the normal run, counted while the backbone ran \measured\par\smallskip
+\noindent\input{figs/usage.tex}
+
+\medskip\noindent The small brick \texttt{add} does the most work: two places in the code, 21 applications.
+\section{Verification}
+\input{figs/gates.tex}
+\end{document}

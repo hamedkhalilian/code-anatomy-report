@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+examples/*/work/
+examples/*/pages/
+examples/*/anatomy.sty
+*.aux
+*.log
+*.out
+*.toc

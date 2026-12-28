@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=1bp,y=1bp]
+\node[flowio,minimum width=71bp,minimum height=23bp] (n0) at (407.29,230.5) {arguments};
+\node[flowio,minimum width=101bp,minimum height=23bp] (n1) at (292.29,167.5) {default values};
+\node[flowio,minimum width=71bp,minimum height=23bp] (n2) at (802.29,94.5) {loans.csv};
+\node[flowentry,minimum width=89bp,minimum height=23bp] (n3) at (407.29,167.5) {main program};
+\node[flowentry,minimum width=77bp,minimum height=23bp] (n4) at (295.29,11.5) {annuity( )};
+\node[flowentry,minimum width=59bp,minimum height=23bp] (n5) at (344.29,94.5) {main( )};
+\node[flowentry,minimum width=113bp,minimum height=23bp] (n6) at (68.286,11.5) {present\_value( )};
+\node[flowentry,minimum width=95bp,minimum height=23bp] (n7) at (572.29,11.5) {read\_loans( )};
+\node[flowio,minimum width=107bp,minimum height=23bp] (n8) at (719.29,11.5) {standard output};
+\draw[flowdata,line width=0.68pt] (407.29,218.87) .. controls (407.29,210.74) and (407.29,199.26) .. (407.29,189.32) -- (407.29,179);
+\node[flowlabel] at (437.29,199) {argv $\times$1};
+\draw[flowdata,line width=0.68pt] (290.81,155.81) .. controls (290.03,145.94) and (290.37,131.29) .. (297.29,121) .. controls (299.67,117.45) and (302.73,114.34) .. (306.13,111.65) -- (314.55,106.07);
+\node[flowlabel] at (336.79,131) {fee: float $\times$1};
+\draw[flowdata,line width=0.68pt] (800.9,82.99) .. controls (798.61,70.154) and (792.74,48.819) .. (778.29,38) .. controls (756.42,21.633) and (683.39,26.361) .. (656.29,23) .. controls (647.79,21.947) and (638.82,20.83) .. (630.02,19.733) -- (619.82,18.458);
+\node[flowlabel] at (825.29,53) {text $\times$1};
+\draw[flowdata,line width=0.68pt] (401.51,155.67) .. controls (396.04,145.98) and (387.2,131.68) .. (377.29,121) .. controls (374.54,118.04) and (371.42,115.16) .. (368.23,112.46) -- (360.29,106.2);
+\node[flowlabel] at (431.79,131) {market: float\\path: str $\times$1};
+\draw[flowreturn,line width=0.86pt] (307.46,23.134) .. controls (311.89,27.437) and (316.69,32.649) .. (320.29,38) .. controls (327.56,48.828) and (333.43,62.223) .. (337.54,73.141) -- (340.94,82.684);
+\node[flowlabel] at (384.79,53) {returns: float $\times$3};
+\draw[flowdata,line width=0.86pt] (314.69,90.809) .. controls (285.32,87.455) and (243.29,80.568) .. (233.29,68) .. controls (224.98,57.57) and (225.86,49.077) .. (233.29,38) .. controls (236.9,32.606) and (241.88,28.353) .. (247.47,24.998) -- (256.62,20.432);
+\node[flowlabel] at (274.29,53) {principal: float\\rate: float\\years: int $\times$3};
+\draw[flowdata,line width=0.86pt] (314.61,91.871) .. controls (265.97,88.854) and (171.65,81.445) .. (141.29,68) .. controls (122.55,59.706) and (122.6,50.396) .. (106.29,38) .. controls (102.23,34.917) and (97.821,31.779) .. (93.491,28.807) -- (84.853,23.008);
+\node[flowlabel] at (182.29,53) {market: float\\payment: float\\years: int $\times$3};
+\draw[flowdata,line width=0.68pt] (374.01,90.266) .. controls (393.76,87.025) and (419.58,80.608) .. (439.29,68) .. controls (453.91,58.647) and (449.53,47.13) .. (464.29,38) .. controls (479.35,28.681) and (497.53,22.766) .. (514.64,19.013) -- (524.56,17.044);
+\node[flowlabel] at (503.79,53) {path: str $\times$1};
+\draw[flowdata,line width=0.92pt] (374.04,93.03) .. controls (453.65,91.537) and (667.29,85.889) .. (693.29,68) .. controls (704.95,59.975) and (711.51,45.303) .. (715.12,33.06) -- (717.59,23.154);
+\node[flowlabel] at (741.29,53) {text $\times$4};
+\draw[flowreturn,line width=0.86pt] (23.901,23.081) .. controls (16.941,26.688) and (10.626,31.522) .. (6.2858,38) .. controls (-1.1356,49.077) and (-2.7807,58.224) .. (6.2858,68) .. controls (26.213,89.487) and (219.76,92.975) .. (304.68,93.464) -- (314.72,93.511);
+\node[flowlabel] at (55.786,53) {returns: float $\times$3};
+\draw[flowreturn,line width=0.68pt] (570.9,23.006) .. controls (568.6,35.837) and (562.73,57.166) .. (548.29,68) .. controls (523.18,86.833) and (436.28,91.825) .. (384.34,93.104) -- (374.14,93.319);
+\node[flowlabel] at (627.29,53) {returns: list[tuple] $\times$1};
+\end{tikzpicture}

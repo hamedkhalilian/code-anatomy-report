@@ -1,0 +1,8 @@
+name,enters_by,declared_type,observed_type,unit,default,allowed,if_missing_or_wrong,lines,effect
+path,argument 1,none,str,-,none,readable CSV with header,stops,"28, 44",n/a
+market,argument 2,float() at 44,float,fraction per year,none,above -1 (not checked),stops; -1 divides by zero,"36, 44",EFF:market
+fee,default value,none,float,fraction of value,0.01,0 to 1 (not checked),cannot be missing,"28, 37",EFF:fee
+id,CSV column,text,str,-,none,any text,stops if column missing,"10, 11, 39",n/a
+principal,CSV column,float() at 10,float,"money, no currency given",none,above 0 (not checked),stops if not a number,"10, 35",EFF:principal
+rate,CSV column,float() at 10,float,fraction per year,none,0 or more (not checked),stops if not a number,"10, 35",EFF:rate
+years,CSV column,int() at 10,int,whole years,none,1 or more (line 33),stops,"10, 33, 35, 36",EFF:years

@@ -1,0 +1,22 @@
+% Skeleton of code_report.tex. Replace every <<...>>. Paths are relative to this file.
+\documentclass[10pt,a4paper]{article}
+\usepackage{anatomy}
+\input{figs/values.tex}   % from make_values.py
+\title{<<PROGRAM>>\\\large <<one line: what it does>>}\author{}\date{<<date>>}
+\begin{document}\maketitle
+\section*{Summary}
+<<purpose in two sentences; how it was run; main result; three findings; what was NOT checked;
+source hash; four evidence labels>>
+\tableofcontents\clearpage
+\part*{Part A: the overview}\addcontentsline{toc}{part}{Part A: the overview}
+\section{Sample run}      % \lstinputlisting{sample/...}: input, command, captured output, edge and failing case, one row by hand
+\section{Inputs and types}% \input{figs/vars.tex} from csv_to_tex.py; hidden inputs; second table for results
+\section{The algorithm}   % algorithm + algpseudocode, \src{lines}; invariant, termination, cost, idea, result of the blind referee
+\section{Data-flow graph} % \fig{figs/view_a.tex}, \flowkey, then one view per function; landscape where views.json says so
+\part*{Part B: the three levels}\addcontentsline{toc}{part}{Part B: the three levels}
+\section{Level 1: the whole code}   % coverage proof, then \codeblock for every block in source order
+\section{Level 2: the backbone}     % \lstinputlisting{backbone}, line accounting, deletion counts, partners
+\section{Level 3: the bricks}       % \brick for each
+\section{How the levels fit together}% fig_stack (landscape), fig_shrinkage, fig_fanout, \codeslice, \input{figs/usage.tex}
+\section{Verification}              % \input{figs/gates.tex}: all 28 gates from gates.csv
+\end{document}
